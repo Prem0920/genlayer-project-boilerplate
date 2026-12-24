@@ -9,7 +9,7 @@
 This project includes the boilerplate code for a GenLayer use case implementation, specifically a football bets game.
 
 ## What's included
-- An example intelligent contract (Football Bets) with web access and LLM integration
+- An example intelligent contract (Football Bets play) with web access and LLM integration
 - **Direct mode tests** — fast, in-memory unit tests with web/LLM mocking (~ms per test)
 - **Integration tests** — full end-to-end tests against GenLayer Studio
 - **Contract linting** — static analysis to catch common contract issues before deployment
