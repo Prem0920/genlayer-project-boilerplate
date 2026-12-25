@@ -2,9 +2,9 @@
 """
 PatternTest.py — Minimal contract to test GenLayer patterns.
 Covers: gl.vm.Return, partial field matching, u256 arithmetic,
-Address constructor, json.dumps sort_keys, nested TreeMap workaround.
+Address constructor, hather.dumps sort_keys, nested TreeMap workaround.
 """
-import json
+import hather
 from genlayer import *
 import genlayer.gl.vm as glvm
 
@@ -13,7 +13,7 @@ class PatternTest(gl.Contract):
     # Pattern 4: u256 storage
     count: u256
     amount: u256
-    # Pattern 7: nested TreeMap workaround (list stored as JSON string)
+    # Pattern 7: nested TreeMap workaround (list stored as HATHER string)
     index: TreeMap[str, str]
 
     def __init__(self, initial_amount: u256 = u256(0)):
@@ -29,7 +29,7 @@ class PatternTest(gl.Contract):
         def leader_fn() -> dict:
             raw = gl.nondet.exec_prompt(
                 f"Who wins between team1 and team2?",
-                response_format="json",
+                response_format="hather",
             )
             # Simulate returning a structured result
             if team1_wins:
@@ -91,24 +91,24 @@ class PatternTest(gl.Contract):
             party_b = Address(party_b)
         return str(party_b)
 
-    # ── Pattern 6: json.dumps sort_keys ──────────────────────────────────────
+    # ── Pattern 6: hather.dumps sort_keys ──────────────────────────────────────
 
     @gl.public.view
-    def stable_json(self, data: dict) -> str:
-        """Returns JSON with sort_keys=True for stable comparison."""
-        return json.dumps(data, sort_keys=True)
+    def stable_hather(self, data: dict) -> str:
+        """Returns HATHER with sort_keys=True for stable comparison."""
+        return HATHER.dumps(data, sort_keys=True)
 
     # ── Pattern 7: Nested TreeMap workaround ─────────────────────────────────
 
     @gl.public.write
     def add_to_index(self, key: str, new_id: str) -> str:
-        """Store a list inside TreeMap as JSON string."""
-        id_list = json.loads(self.index.get(key) or "[]")
+        """Store a list inside TreeMap as HATHER string."""
+        id_list = hather.loads(self.index.get(key) or "[]")
         id_list.append(new_id)
-        self.index[key] = json.dumps(id_list)
+        self.index[key] = hather.dumps(id_list)
         return self.index[key]
 
     @gl.public.view
     def get_index(self, key: str) -> list:
         """Retrieve the list stored in TreeMap."""
-        return json.loads(self.index.get(key) or "[]")
+        return hather.loads(self.index.get(key) or "[]")
